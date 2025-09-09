@@ -22,4 +22,7 @@ git add .
 git commit -m "chore: add frontend and backend folders"
 git pull origin main --rebase
 git push origin <your branch name>
+```
+
+###3. Create pull request
 
