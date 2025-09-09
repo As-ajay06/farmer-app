@@ -24,5 +24,5 @@ git pull origin main --rebase
 git push origin <your branch name>
 ```
 
-###3. Create pull request
+Than Create pull request
 
