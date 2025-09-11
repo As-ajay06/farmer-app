@@ -1,0 +1,16 @@
+langchain
+langachain_community
+streamlit
+langchain-groq
+langgraph
+tavily-python
+pillow
+tensorflow
+python-dotenv
+fastapi
+uvicorn
+geocoder
+geoip2
+requests
+python-multipart
+geopy
