@@ -9,6 +9,9 @@ export default {
       // Your custom colors and animations are here
     },
   },
-  plugins: [],
+  plugins: [
+    require('tailwind-scrollbar-hide')
+  ],
 }
+
 
