@@ -16,6 +16,9 @@ cd <repository-folder>
 python -m venv <virtual-environment-name>
 
 
+## On linux/mac based machine
+source <virtual environment name>/bin/activate
+
 ## On windows
 .\<virtual-environment-name>\Scripts\Activate
 
