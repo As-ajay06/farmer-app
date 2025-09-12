@@ -6,7 +6,7 @@ import DynamicImageDisplay from "./DynamicImageDisplay";
 
 const Navbar = () => {
   return (
-    <div className="font-sans fixed top-0 w-full z-50">
+    <div className="font-sans fixed top-0 w-full z-50 mb-10">
       {/* Top Section: Logos and Ministry Info */}
       <div className="bg-white shadow-sm py-2 px-8 flex justify-between items-center relative overflow-hidden">
         {/* Left Side: Your Project Logo/Text */}

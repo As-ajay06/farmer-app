@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agricultural Advisor</title>
+  <style>
+    /* Global look */
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e9f5ec, #fefefe);
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #2f5d3f;
+      font-size: 2.4rem;
+      margin-bottom: 40px;
+    }
+
+    /* Card sections */
+    .section {
+      background: #fff;
+      margin-bottom: 25px;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      color: #24543c;
+      border-left: 5px solid #4caf50;
+      padding-left: 12px;
+      margin-bottom: 15px;
+    }
+
+    /* Inputs */
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #4caf50;
+      box-shadow: 0 0 0 3px rgba(76,175,80,0.2);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* Buttons */
+    button {
+      padding: 10px 18px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 6px;
+    }
+    button:hover {
+      background: #3d8c40;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* Results box */
+    .result {
+      margin-top: 15px;
+      padding: 14px 16px;
+      background: #f9fdf9;
+      border-left: 5px solid #4caf50;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #2f2f2f;
+      line-height: 1.5;
+    }
+
+    /* Small helper text */
+    .or {
+      text-align: center;
+      color: #888;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌱 Agricultural Advisory System</h1>
+  
+  <div class="section">
+    <h2>📍 Location Services</h2>
+    <p>Your current location: <strong><span id="location">Detecting...</span></strong></p>
+    <button onclick="getLocation()">Detect My Location</button>
+    <p class="or">— or —</p>
+    <input type="text" id="manualLocation" placeholder="Enter location manually">
+    <button onclick="setManualLocation()">Set Location</button>
+  </div>
+  
+  <div class="section">
+    <h2>🐛 Pest & Disease Detection</h2>
+    <input type="file" id="imageUpload" accept="image/*">
+    <button onclick="analyzeImage()">Analyze Image</button>
+    <div id="imageResult" class="result"></div>
+  </div>
+  
+  <div class="section">
+    <h2>🌾 Soil Health Recommendations</h2>
+    <input type="text" id="cropType" placeholder="Crop type (optional)">
+    <textarea id="soilData" placeholder="Soil data (pH, N-P-K levels, etc.)"></textarea>
+    <button onclick="getSoilRecommendations()">Get Recommendations</button>
+    <div id="soilResult" class="result"></div>
+  </div>
+  
+  <div class="section">
+    <h2>🌦 Weather Alerts</h2>
+    <button onclick="getWeatherAlerts()">Get Weather Information</button>
+    <div id="weatherResult" class="result"></div>
+  </div>
+  
+  <div class="section">
+    <h2>💹 Market Prices</h2>
+    <input type="text" id="marketCrop" placeholder="Crop type">
+    <button onclick="getMarketPrices()">Check Prices</button>
+    <div id="marketResult" class="result"></div>
+  </div>
+
+  <!-- your original script stays exactly the same -->
+  <script>
+    let userLocation = "Unknown";
+    let userCoords = null;
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError, {enableHighAccuracy: true, timeout: 10000});
+      } else {
+        document.getElementById("location").innerHTML = "Geolocation is not supported by this browser.";
+      }
+    }
+    function showPosition(position) {
+      userCoords = {lat: position.coords.latitude, lng: position.coords.longitude};
+      fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${userCoords.lat}&longitude=${userCoords.lng}&localityLanguage=en`)
+        .then(response => response.json())
+        .then(data => {
+          userLocation = `${data.city}, ${data.principalSubdivision}, ${data.countryName}`;
+          document.getElementById("location").innerHTML = userLocation;
+          document.getElementById("manualLocation").value = userLocation;
+        });
+    }
+    function showError(error) {
+      switch(error.code) {
+        case error.PERMISSION_DENIED: document.getElementById("location").innerHTML = "Location access denied. Please enter manually."; break;
+        case error.POSITION_UNAVAILABLE: document.getElementById("location").innerHTML = "Location information unavailable."; break;
+        case error.TIMEOUT: document.getElementById("location").innerHTML = "Location request timed out."; break;
+        default: document.getElementById("location").innerHTML = "An unknown error occurred.";
+      }
+    }
+    function setManualLocation() {
+      userLocation = document.getElementById("manualLocation").value;
+      document.getElementById("location").innerHTML = userLocation;
+      userCoords = null;
+    }
+    function analyzeImage() {
+      const fileInput = document.getElementById("imageUpload");
+      if (!fileInput.files.length) { alert("Please select an image first"); return; }
+      const formData = new FormData();
+      formData.append("image", fileInput.files[0]);
+      formData.append("location", userLocation);
+      fetch("/analyze-image", { method: "POST", body: formData })
+        .then(response => response.json())
+        .then(data => { document.getElementById("imageResult").innerHTML = data.result; })
+        .catch(error => { document.getElementById("imageResult").innerHTML = "Error: " + error; });
+    }
+    function getSoilRecommendations() {
+      const cropType = document.getElementById("cropType").value;
+      const soilData = document.getElementById("soilData").value;
+      fetch("/soil-recommendations", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ location: userLocation, crop_type: cropType, soil_data: soilData })
+      })
+        .then(response => response.json())
+        .then(data => { document.getElementById("soilResult").innerHTML = data.result; })
+        .catch(error => { document.getElementById("soilResult").innerHTML = "Error: " + error; });
+    }
+    function getWeatherAlerts() {
+      fetch("/weather-alerts", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ location: userLocation, lat: userCoords ? userCoords.lat : null, lng: userCoords ? userCoords.lng : null })
+      })
+        .then(response => response.json())
+        .then(data => { document.getElementById("weatherResult").innerHTML = data.result; })
+        .catch(error => { document.getElementById("weatherResult").innerHTML = "Error: " + error; });
+    }
+    function getMarketPrices() {
+      const cropType = document.getElementById("marketCrop").value;
+      if (!cropType) { alert("Please enter a crop type"); return; }
+      fetch("/market-prices", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ crop_type: cropType, location: userLocation })
+      })
+        .then(response => response.json())
+        .then(data => { document.getElementById("marketResult").innerHTML = data.result; })
+        .catch(error => { document.getElementById("marketResult").innerHTML = "Error: " + error; });
+    }
+    window.onload = getLocation;
+  </script>
+</body>
+</html>
