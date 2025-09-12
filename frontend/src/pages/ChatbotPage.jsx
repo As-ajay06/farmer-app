@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { FaMicrophone, FaPaperPlane, FaImage } from "react-icons/fa";
 
-const BACKEND_URL = "http://localhost:5000"; // 🔹 Replace with your backend URL
+const BACKEND_URL = "http://0.0.0.0:8000"; // 🔹 Replace with your backend URL
 
 const ChatbotPage = () => {
   const [messages, setMessages] = useState([]);
