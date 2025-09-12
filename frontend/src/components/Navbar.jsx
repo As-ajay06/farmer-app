@@ -8,10 +8,10 @@ const Navbar = () => {
   return (
     <div className="font-sans fixed top-0 w-full z-50 mb-10">
       {/* Top Section: Logos and Ministry Info */}
-      <div className="bg-white shadow-sm py-4 px-8 flex justify-between items-center relative overflow-hidden">
+      <div className="bg-white shadow-sm py-2 px-8 flex justify-between items-center relative overflow-hidden">
         {/* Left Side: Your Project Logo/Text */}
         <div className="flex items-center space-x-4">
-          <img src={ashokStambh} alt="Ashok Stambh" className="h-20" />
+          <img src={ashokStambh} alt="Ashok Stambh" className="h-16" />
           <div className="flex flex-col">
             <h1 className="text-xl font-bold text-gray-800">
               स्मार्ट फसल सलाहकार प्रणाली
@@ -42,13 +42,13 @@ const Navbar = () => {
 
       {/* Main Navigation Bar */}
       <nav className="bg-green-700 text-white shadow-lg">
-        <div className="container mx-auto flex items-center justify-between px-8 py-2">
+        <div className="container mx-auto flex items-center justify-between px-8 py-1">
           {/* Main Links (Left-aligned) */}
           <ul className="flex items-center space-x-6 text-sm">
             <li>
               <Link
                 to="/"
-                className="flex items-center space-x-2 p-2 rounded hover:bg-white/10 transition"
+                className="flex items-center space-x-2 p-1 rounded hover:bg-white/10 transition"
               >
                 <FaHome /><span>Home</span>
               </Link>
@@ -56,7 +56,7 @@ const Navbar = () => {
             <li>
               <Link
                 to="/chatbot"
-                className="flex items-center space-x-2 p-2 rounded hover:bg-white/10 transition"
+                className="flex items-center space-x-2 p-1 rounded hover:bg-white/10 transition"
               >
                 <FaSeedling /><span>Chatbot</span>
               </Link>
@@ -64,7 +64,7 @@ const Navbar = () => {
             <li>
               <Link
                 to="/weather"
-                className="flex items-center space-x-2 p-2 rounded hover:bg-white/10 transition"
+                className="flex items-center space-x-2 p-1 rounded hover:bg-white/10 transition"
               >
                 <FaCloudSun /><span>Weather</span>
               </Link>
@@ -72,7 +72,7 @@ const Navbar = () => {
             <li>
               <Link
                 to="/market"
-                className="flex items-center space-x-2 p-2 rounded hover:bg-white/10 transition"
+                className="flex items-center space-x-2 p-1 rounded hover:bg-white/10 transition"
               >
                 <FaChartLine /><span>Market</span>
               </Link>
@@ -87,7 +87,7 @@ const Navbar = () => {
               <div className="relative">
                 <select
                   id="language-select"
-                  className="bg-green-600 text-white rounded p-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className="bg-green-600 text-white rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
                 >
                   <option value="hindi">Hindi</option>
                   <option value="english">English</option>
@@ -100,7 +100,7 @@ const Navbar = () => {
             {/* Login Button */}
             <Link
               to="/login"
-              className="flex items-center space-x-2 bg-white text-green-700 px-4 py-2 rounded-full font-bold hover:bg-gray-200 transition"
+              className="flex items-center space-x-2 bg-white text-green-700 px-3 py-1 rounded-full font-bold hover:bg-gray-200 transition"
             >
               <FaSignInAlt /><span>Login</span>
             </Link>
